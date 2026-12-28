@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090909">
+  <title>MY AI — Your Personal Companion</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark">✦</span><div><strong>MY AI</strong><small>PERSONAL COMPANION</small></div></div>
+      <button id="newChat" class="new-chat">＋ New conversation</button>
+      <div class="side-label">YOUR SPACE</div>
+      <button class="side-item active" data-panel="chat">◉ <span>Conversations</span></button>
+      <button class="side-item" data-panel="memory">◇ <span>My memory</span></button>
+      <button class="side-item" data-panel="instructions">☷ <span>Instructions</span></button>
+      <div class="side-bottom"><span class="status-dot"></span> Private workspace <small>Starter version</small></div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button id="menuToggle" class="mobile-menu" aria-label="Open menu">☰</button>
+        <div><span class="eyebrow">YOUR DIGITAL COMPANION</span><h1 id="pageTitle">Talk to MY AI</h1></div>
+        <div class="top-actions"><span class="online"><i></i> Ready</span><button id="settingsBtn" class="icon-btn" title="Settings">⚙</button></div>
+      </header>
+
+      <section id="chatPanel" class="panel">
+        <div class="welcome" id="welcome">
+          <div class="avatar-wrap"><div class="orb"><span>✧</span></div><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div></div>
+          <div class="welcome-tag">YOUR AI FRIEND</div>
+          <h2>Hello. I'm <em>MY AI</em>.</h2>
+          <p>I'm here to think things through with you, help you learn, and work on your ideas. What shall we do today?</p>
+          <div class="suggestions">
+            <button class="suggestion">Help me build a website</button>
+            <button class="suggestion">Teach me Python step by step</button>
+            <button class="suggestion">Plan a business idea</button>
+          </div>
+        </div>
+        <div id="messages" class="messages" aria-live="polite"></div>
+        <div class="composer-wrap">
+          <div class="composer">
+            <textarea id="prompt" rows="1" placeholder="Message your AI friend…" aria-label="Message"></textarea>
+            <button id="voiceBtn" class="tool-btn" title="Voice input" aria-label="Voice input">🎙</button>
+            <button id="sendBtn" class="send-btn" aria-label="Send message">➤</button>
+          </div>
+          <div class="composer-note">MY AI can make mistakes. Check important information before acting.</div>
+        </div>
+      </section>
+
+      <section id="memoryPanel" class="panel hidden">
+        <div class="content-card"><span class="eyebrow">PERSONALIZATION</span><h2>Your approved memory</h2><p>Only save details you want MY AI to use in future conversations. Memory in this starter is stored in this browser on this device.</p><textarea id="memoryText" class="large-text" placeholder="Example: I prefer step-by-step explanations and I am learning web development."></textarea><div class="actions"><button id="saveMemory" class="primary">Save memory</button><button id="clearMemory" class="secondary">Clear memory</button></div><p id="memoryStatus" class="hint"></p></div>
+      </section>
+
+      <section id="instructionsPanel" class="panel hidden">
+        <div class="content-card"><span class="eyebrow">HOW SHE SHOULD RESPOND</span><h2>My instructions</h2><p>Describe her tone, response style, language preferences and boundaries. These instructions are sent with your chat messages.</p><textarea id="instructionsText" class="large-text" placeholder="Be warm, friendly, honest, patient and practical. Explain difficult topics step by step. Ask before actions that change or publish anything."></textarea><div class="actions"><button id="saveInstructions" class="primary">Save instructions</button></div><p id="instructionsStatus" class="hint"></p></div>
+      </section>
+      <footer>MY AI <span>•</span> Built for thoughtful conversations and useful work</footer>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
